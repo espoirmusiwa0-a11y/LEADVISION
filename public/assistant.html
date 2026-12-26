@@ -4,767 +4,1489 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f9fb">
-<title>Copperbelt Leadvision AI</title>
+<meta name="theme-color" content="#102536">
+<title>Assistant Virtuel | Copperbelt Leadvision</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root{
+:root {
   --navy:#102536;
-  --navy2:#193b50;
-  --gold:#bd9556;
-  --gold-light:#e7d3ad;
-  --bg:#f8f9fb;
-  --surface:#ffffff;
-  --text:#243746;
-  --muted:#8b969f;
-  --line:#e9edf0;
-  --user:#edf3f6;
-  --shadow:0 8px 35px rgba(21,43,59,.07);
-}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{
- font-family:'Plus Jakarta Sans','DM Sans',sans-serif;
- background:var(--bg);
- color:var(--text);
-}
-button,textarea{font:inherit}
-button{cursor:pointer}
-.app{
- width:100%;
- height:100dvh;
- display:flex;
- flex-direction:column;
- background:var(--bg);
+  --navy-mid:#19394e;
+  --gold:#c5a267;
+  --gold-light:#e4c58d;
+  --cream:#f7f6f2;
+  --white:#fff;
+  --text:#24323f;
+  --muted:#64727f;
+  --border:#e3e0d8;
 }
 
-/* HEADER */
-.header{
- height:75px;
- flex-shrink:0;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 5.5%;
- background:rgba(255,255,255,.92);
- border-bottom:1px solid var(--line);
- backdrop-filter:blur(15px);
- z-index:5;
-}
-.brand{
- display:flex;
- align-items:center;
- gap:12px;
- min-width:0;
-}
-.logo{
- width:43px;height:43px;
- border-radius:14px;
- background:linear-gradient(145deg,#193c51,#102536);
- display:grid;place-items:center;
- color:var(--gold-light);
- font-size:19px;
- box-shadow:0 5px 13px #10253620;
- flex-shrink:0;
-}
-.brand-name{
- font-size:15px;
- font-weight:800;
- color:var(--navy);
- letter-spacing:-.5px;
-}
-.brand-name span{color:var(--gold)}
-.brand-sub{
- font-size:10px;
- color:var(--muted);
- margin-top:3px;
-}
-.header-right{
- display:flex;
- align-items:center;
- gap:10px;
-}
-.online{
- display:flex;align-items:center;gap:7px;
- color:#5d8d72;font-size:11px;font-weight:700;
- background:#edf7f0;padding:9px 12px;
- border-radius:30px;
-}
-.online-dot{
- width:7px;height:7px;border-radius:50%;
- background:#48ae72;
-}
-.header-btn{
- height:39px;width:39px;
- border:1px solid var(--line);
- border-radius:12px;
- background:white;color:#71808b;
-}
-.header-btn:hover{background:#f4f6f7;color:var(--navy)}
-
-/* CONVERSATION */
-.chat-area{
- flex:1;
- min-height:0;
- overflow-y:auto;
- scroll-behavior:smooth;
-}
-.chat-inner{
- width:100%;
- max-width:790px;
- margin:0 auto;
- padding:35px 25px 40px;
-}
-.welcome{
- text-align:center;
- padding:55px 10px 30px;
- animation:fade .5s ease;
-}
-@keyframes fade{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
-}
-.welcome-logo{
- width:78px;height:78px;
- margin:0 auto 23px;
- border-radius:25px;
- display:grid;place-items:center;
- background:linear-gradient(145deg,#1b4258,#102536);
- color:var(--gold-light);
- font-size:30px;
- box-shadow:0 15px 35px #10253622;
- position:relative;
-}
-.welcome-logo:after{
- content:"";
- position:absolute;inset:-6px;
- border:1px solid #bd955655;
- border-radius:30px;
-}
-.welcome h1{
- font-size:clamp(25px,4vw,36px);
- letter-spacing:-1.5px;
- line-height:1.25;
- color:var(--navy);
- margin:0 0 13px;
- font-weight:800;
-}
-.welcome h1 span{color:var(--gold)}
-.welcome p{
- max-width:500px;
- margin:0 auto;
- color:#87939b;
- font-size:13px;
- line-height:1.9;
-}
-.suggestions-title{
- margin:37px 0 13px;
- text-align:left;
- color:#87939b;
- font-size:10px;
- letter-spacing:1.3px;
- font-weight:800;
- text-transform:uppercase;
-}
-.suggestions{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:11px;
- max-width:610px;
- margin:0 auto;
-}
-.suggestion{
- border:1px solid #e7ebee;
- border-radius:15px;
- background:white;
- padding:16px;
- text-align:left;
- display:flex;
- align-items:center;
- gap:12px;
- color:var(--text);
- transition:.2s;
- min-width:0;
- box-shadow:0 3px 10px #10253605;
-}
-.suggestion:hover{
- transform:translateY(-2px);
- border-color:#d7c19c;
- box-shadow:var(--shadow);
-}
-.suggestion-icon{
- width:37px;height:37px;
- border-radius:12px;
- display:grid;place-items:center;
- flex-shrink:0;
- background:#f4f0e8;
- color:#a7834d;
-}
-.suggestion strong{
- font-size:11px;display:block;
- margin-bottom:4px;
-}
-.suggestion small{
- color:#97a0a7;font-size:10px;
- line-height:1.5;display:block;
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-/* MESSAGES */
-.message{
- display:flex;
- align-items:flex-start;
- gap:13px;
- margin:26px 0;
- animation:fade .25s ease;
-}
-.message.user{
- justify-content:flex-end;
-}
-.msg-avatar{
- width:34px;height:34px;
- flex-shrink:0;
- display:grid;place-items:center;
- border-radius:12px;
- background:var(--navy);
- color:var(--gold-light);
- font-size:13px;
-}
-.message.user .msg-avatar{display:none}
-.msg-content{
- max-width:85%;
- min-width:0;
-}
-.message.user .msg-content{max-width:80%}
-.msg-author{
- color:#9ba4aa;
- font-size:10px;
- font-weight:700;
- margin:0 0 7px 3px;
-}
-.message.user .msg-author{text-align:right}
-.bubble{
- background:white;
- border:1px solid #edf0f2;
- border-radius:4px 18px 18px 18px;
- padding:16px 19px;
- color:#344653;
- font-size:13px;
- line-height:1.85;
- overflow-wrap:anywhere;
- box-shadow:0 4px 14px #10253606;
-}
-.message.user .bubble{
- background:#eaf0f3;
- border:1px solid #e5ebee;
- border-radius:18px 4px 18px 18px;
- color:#203746;
- box-shadow:none;
-}
-.bubble strong{color:#a47c43}
-.bubble .answer-title{
- display:block;
- font-size:14px;
- font-weight:800;
- color:var(--navy);
- margin-bottom:9px;
-}
-.bubble ul,.bubble ol{
- padding-left:21px;
- margin:10px 0;
-}
-.bubble li{margin:6px 0}
-.bubble a{color:#a17b43;font-weight:700}
-.message-actions{
- display:flex;gap:8px;
- margin:8px 0 0 3px;
-}
-.message-actions button{
- border:0;background:transparent;
- color:#a0a9ae;font-size:11px;
- padding:5px;
-}
-.message-actions button:hover{color:var(--navy)}
-
-/* THINKING */
-.typing{
- display:flex;align-items:center;gap:5px;
- min-height:42px;
-}
-.typing span{
- width:7px;height:7px;
- border-radius:50%;
- background:#bd9556;
- animation:pulse .8s infinite alternate;
-}
-.typing span:nth-child(2){animation-delay:.2s}
-.typing span:nth-child(3){animation-delay:.4s}
-@keyframes pulse{
- from{opacity:.3;transform:translateY(2px)}
- to{opacity:1;transform:translateY(-3px)}
+html,body {
+  width:100%;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
 }
 
-/* INPUT */
-.composer-wrap{
- flex-shrink:0;
- background:linear-gradient(to top,var(--bg) 80%,rgba(248,249,251,.9));
- padding:15px 20px 18px;
+body {
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(circle at top right,rgba(197,162,103,.12),transparent 42%),
+    var(--cream);
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
 }
-.composer{
- width:100%;
- max-width:790px;
- margin:0 auto;
-}
-.input-box{
- display:flex;
- align-items:flex-end;
- gap:12px;
- background:white;
- border:1px solid #e5e9ec;
- border-radius:21px;
- padding:12px 12px 12px 19px;
- box-shadow:0 8px 30px rgba(21,43,59,.07);
- transition:.2s;
-}
-.input-box:focus-within{
- border-color:#cbb18a;
- box-shadow:0 8px 30px rgba(21,43,59,.09),0 0 0 3px #bd955610;
-}
-#userInput{
- flex:1;
- min-width:0;
- resize:none;
- outline:0;
- border:0;
- background:transparent;
- color:var(--text);
- font-size:13px;
- line-height:1.7;
- min-height:35px;
- max-height:125px;
- padding:6px 0;
-}
-#userInput::placeholder{color:#a5adb3}
-.send-btn{
- width:43px;height:43px;
- flex-shrink:0;
- border:0;border-radius:15px;
- background:var(--navy);
- color:var(--gold-light);
- font-size:15px;
- transition:.2s;
-}
-.send-btn:hover{
- background:#244b63;
- transform:scale(1.04);
-}
-.send-btn:disabled{opacity:.45}
-.composer-bottom{
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:11px 5px 0;
- color:#a0a9ae;
- font-size:10px;
-}
-.composer-bottom strong{color:#a47c43}
-.composer-bottom .shortcut{font-size:9px}
 
-/* RESPONSIVE */
-@media(max-width:600px){
- .header{height:65px;padding:0 15px}
- .logo{width:39px;height:39px}
- .brand-name{font-size:13px}
- .brand-sub{font-size:9px}
- .online{font-size:9px;padding:8px 9px}
- .header-btn{width:35px;height:35px}
- .chat-inner{padding:17px 15px 25px}
- .welcome{padding:45px 5px 20px}
- .welcome-logo{width:69px;height:69px}
- .welcome p{font-size:12px}
- .suggestions{gap:8px}
- .suggestion{padding:11px 9px;gap:8px;border-radius:13px}
- .suggestion-icon{width:32px;height:32px}
- .suggestion strong{font-size:10px}
- .suggestion small{font-size:9px}
- .suggestions-title{margin-top:30px}
- .message{gap:9px;margin:21px 0}
- .msg-avatar{width:30px;height:30px}
- .msg-content{max-width:91%}
- .message.user .msg-content{max-width:90%}
- .bubble{padding:13px 14px;font-size:12px;line-height:1.8}
- .bubble .answer-title{font-size:13px}
- .composer-wrap{padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
- .input-box{padding:9px 9px 9px 14px;border-radius:18px}
- #userInput{font-size:13px}
- .send-btn{width:40px;height:40px;border-radius:13px}
- .composer-bottom{font-size:9px}
+header {
+  background:var(--navy);
+  color:white;
+  border-bottom:1px solid rgba(197,162,103,.35);
+  padding:0 5%;
+  height:76px;
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  position:relative;
+  z-index:10;
+  flex-shrink:0;
 }
-@media(max-width:360px){
- .suggestion{display:block}
- .suggestion-icon{margin-bottom:7px}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:white;
+  min-width:0;
+}
+
+.brand img {
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  background:white;
+  object-fit:cover;
+}
+
+.brand strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  letter-spacing:.5px;
+}
+
+.brand span {
+  display:block;
+  font-size:10px;
+  color:var(--gold);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.btn-sm {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:8px 13px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  transition:.2s ease;
+}
+
+.btn-sm:hover {
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.layout {
+  width:min(1020px,94%);
+  margin:15px auto;
+  flex:1;
+  min-height:0;
+  display:flex;
+}
+
+.chat-box {
+  width:100%;
+  min-height:0;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 14px 36px rgba(16,37,54,.07);
+}
+
+.chat-header {
+  background:linear-gradient(90deg,var(--navy),var(--navy-mid));
+  color:white;
+  padding:14px 20px;
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:13px;
+  flex-shrink:0;
+}
+
+.chat-status {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.badge {
+  color:var(--gold-light);
+  font-weight:600;
+  background:rgba(255,255,255,.08);
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:11px;
+}
+
+.messages {
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:22px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  scroll-behavior:smooth;
+}
+
+.messages::-webkit-scrollbar {
+  width:5px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background:#d5c5a6;
+  border-radius:20px;
+}
+
+.msg-row {
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  animation:messageIn .2s ease;
+}
+
+@keyframes messageIn {
+  from {
+    opacity:0;
+    transform:translateY(5px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.msg {
+  max-width:min(82%,650px);
+  padding:12px 16px;
+  border-radius:12px;
+  font-size:13.5px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.msg.assistant {
+  background:var(--cream);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  color:var(--navy);
+  align-self:flex-start;
+  border-bottom-left-radius:3px;
+}
+
+.msg.user {
+  background:var(--navy);
+  color:white;
+  align-self:flex-end;
+  border-bottom-right-radius:3px;
+}
+
+.msg.thinking {
+  opacity:.7;
+  font-style:italic;
+}
+
+.msg.error {
+  border-left-color:#b94b4b;
+  color:#8c2929;
+}
+
+.msg-meta {
+  align-self:flex-start;
+  display:flex;
+  gap:8px;
+}
+
+.copy-btn {
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  font-size:11px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 6px;
+}
+
+.copy-btn:hover {
+  color:var(--navy);
+}
+
+/* BOUTONS DE CONTACT ET RÉSEAUX SOCIAUX */
+
+.action-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  max-width:min(88%,650px);
+  margin-top:3px;
+  align-self:flex-start;
+}
+
+.action-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:8px;
+  background:var(--navy);
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+  transition:.2s ease;
+}
+
+.action-link:hover {
+  background:var(--gold);
+  color:var(--navy);
+  transform:translateY(-1px);
+}
+
+.action-link.whatsapp {
+  background:#128c58;
+  border-color:#128c58;
+  color:white;
+}
+
+.action-link.whatsapp:hover {
+  background:#0e7046;
+  color:white;
+}
+
+.action-link.facebook {
+  background:#1877f2;
+  border-color:#1877f2;
+  color:white;
+}
+
+.action-link.instagram {
+  background:linear-gradient(110deg,#833ab4,#e1306c,#f77737);
+  border-color:#d84b78;
+  color:white;
+}
+
+.action-link.group {
+  background:#128c58;
+  border-color:#128c58;
+  color:white;
+}
+
+/* BARRE DE SAISIE FIXÉE EN BAS */
+
+.composer-area {
+  flex-shrink:0;
+  width:100%;
+  padding:12px 16px;
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+  background:white;
+  border-top:1px solid var(--border);
+  position:relative;
+  z-index:5;
+}
+
+.composer {
+  width:100%;
+  display:flex;
+  align-items:flex-end;
+  gap:9px;
+}
+
+.composer textarea {
+  flex:1;
+  min-width:0;
+  resize:none;
+  height:46px;
+  min-height:46px;
+  max-height:120px;
+  padding:12px 15px;
+  border:1px solid var(--border);
+  border-radius:24px;
+  font-family:inherit;
+  font-size:14px;
+  line-height:20px;
+  outline:none;
+  background:#fafafa;
+  color:var(--text);
+  overflow-y:auto;
+}
+
+.composer textarea:focus {
+  border-color:var(--gold);
+  background:white;
+}
+
+.composer textarea::placeholder {
+  color:#8a949d;
+}
+
+.send-btn {
+  width:46px;
+  height:46px;
+  min-width:46px;
+  border-radius:50%;
+  background:var(--navy);
+  color:var(--gold-light);
+  border:1px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.send-btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+footer {
+  text-align:center;
+  padding:8px;
+  font-size:11px;
+  color:var(--muted);
+  flex-shrink:0;
+}
+
+@media(max-width:600px) {
+  header {
+    padding:0 3%;
+    height:65px;
+    min-height:65px;
+    gap:5px;
+  }
+
+  .brand {
+    gap:7px;
+  }
+
+  .brand img {
+    width:36px;
+    height:36px;
+  }
+
+  .brand strong {
+    font-size:11px;
+  }
+
+  .brand span {
+    font-size:8px;
+    letter-spacing:1px;
+  }
+
+  .header-actions {
+    gap:5px;
+  }
+
+  .btn-sm {
+    padding:7px 8px;
+    font-size:9px;
+    gap:4px;
+  }
+
+  .layout {
+    width:100%;
+    margin:0;
+    padding:0;
+    flex:1;
+  }
+
+  .chat-box {
+    border-radius:0;
+    border-left:0;
+    border-right:0;
+    border-bottom:0;
+  }
+
+  .chat-header {
+    padding:12px;
+    min-height:54px;
+    font-size:11px;
+  }
+
+  .chat-status {
+    gap:5px;
+  }
+
+  .badge {
+    font-size:9px;
+    padding:4px 7px;
+  }
+
+  .messages {
+    padding:15px 11px;
+    gap:14px;
+  }
+
+  .msg {
+    max-width:88%;
+    padding:10px 12px;
+    font-size:13px;
+  }
+
+  .action-links {
+    max-width:95%;
+  }
+
+  .action-link {
+    padding:9px 11px;
+    font-size:11px;
+  }
+
+  .composer-area {
+    padding:10px;
+    padding-bottom:max(10px,env(safe-area-inset-bottom));
+  }
+
+  .composer {
+    gap:8px;
+  }
+
+  .composer textarea {
+    height:46px;
+    min-height:46px;
+    font-size:13px;
+    padding:12px 15px;
+  }
+
+  .send-btn {
+    width:46px;
+    height:46px;
+    min-width:46px;
+  }
+
+  footer {
+    display:none;
+  }
+}
+
+@media(max-width:360px) {
+  .brand strong {
+    font-size:10px;
+  }
+
+  .header-actions .btn-sm {
+    font-size:8px;
+    padding:6px;
+  }
+
+  .chat-header {
+    font-size:10px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
 
-<header class="header">
- <div class="brand">
-  <div class="logo"><i class="fa-solid fa-brain"></i></div>
-  <div>
-   <div class="brand-name">Copperbelt <span>Leadvision AI</span></div>
-   <div class="brand-sub">Intelligence & Strategic Thinking</div>
+<header>
+  <a href="index.html" class="brand">
+    <img src="images/logo.png" alt="Copperbelt Leadvision" onerror="this.style.display='none'">
+    <div>
+      <strong>COPPERBELT LEADVISION</strong>
+      <span>Nos domaines d'expertises</span>
+    </div>
+  </a>
+
+  <div class="header-actions">
+    <a href="nos%20livrables.html" class="btn-sm">
+      <i class="fas fa-layer-group"></i>
+      Nos domaines
+    </a>
+
+    <a href="formulaire.html" class="btn-sm">
+      <i class="fas fa-paper-plane"></i>
+      Demande
+    </a>
   </div>
- </div>
-
- <div class="header-right">
-  <div class="online"><span class="online-dot"></span> Assistant actif</div>
-  <button class="header-btn" onclick="resetChat()" title="Nouvelle conversation">
-   <i class="fa-solid fa-plus"></i>
-  </button>
- </div>
 </header>
 
-<section class="chat-area" id="chatArea">
- <div class="chat-inner" id="messages">
+<main class="layout">
+<section class="chat-box">
 
-  <div class="welcome" id="welcome">
-   <div class="welcome-logo"><i class="fa-solid fa-brain"></i></div>
+  <div class="chat-header">
+    <span>
+      <i class="fas fa-shield-halved"></i>
+      Assistant IA — Copperbelt Leadvision
+    </span>
 
-   <h1>Bonjour, bienvenue chez<br><span>Copperbelt Leadvision.</span></h1>
+    <div class="chat-status">
+      <span class="badge" id="statusBadge">Connexion IA...</span>
 
-   <p>
-    Je suis votre assistant stratégique. Explorez des idées,
-    analysez des défis et approfondissez vos connaissances
-    en leadership, management et gouvernance.
-   </p>
-
-   <div class="suggestions-title">Commencer une conversation</div>
-
-   <div class="suggestions">
-    <button class="suggestion" onclick="sendQuickQuestion('Comment devenir un leader efficace ?')">
-     <span class="suggestion-icon"><i class="fa-solid fa-chess-king"></i></span>
-     <span><strong>Leadership</strong><small>Développer son influence et sa vision</small></span>
-    </button>
-
-    <button class="suggestion" onclick="sendQuickQuestion('Comment améliorer la performance d’une entreprise ?')">
-     <span class="suggestion-icon"><i class="fa-solid fa-chart-line"></i></span>
-     <span><strong>Management</strong><small>Améliorer les résultats et les équipes</small></span>
-    </button>
-
-    <button class="suggestion" onclick="sendQuickQuestion('Quels sont les défis de la gouvernance minière ?')">
-     <span class="suggestion-icon"><i class="fa-solid fa-mountain"></i></span>
-     <span><strong>Gouvernance minière</strong><small>Comprendre les enjeux du secteur</small></span>
-    </button>
-
-    <button class="suggestion" onclick="sendQuickQuestion('Comment construire un partenariat stratégique ?')">
-     <span class="suggestion-icon"><i class="fa-solid fa-handshake"></i></span>
-     <span><strong>Partenariats</strong><small>Construire des collaborations solides</small></span>
-    </button>
-   </div>
+      <button type="button" class="btn-sm" id="clearChatBtn">
+        <i class="fas fa-rotate-left"></i>
+        Effacer
+      </button>
+    </div>
   </div>
 
- </div>
+  <div class="messages" id="messages"></div>
+
+  <div class="composer-area">
+    <form class="composer" id="chatForm">
+      <textarea
+        id="promptInput"
+        placeholder="Écrivez votre message..."
+        aria-label="Votre message"
+        rows="1"
+        required
+      ></textarea>
+
+      <button class="send-btn" type="submit" id="sendBtn" aria-label="Envoyer">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+
 </section>
+</main>
 
-<footer class="composer-wrap">
- <div class="composer">
-  <div class="input-box">
-   <textarea id="userInput" rows="1" placeholder="Posez votre question à Copperbelt Leadvision..."></textarea>
-   <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Envoyer">
-    <i class="fa-solid fa-arrow-up"></i>
-   </button>
-  </div>
-
-  <div class="composer-bottom">
-   <span><strong>Copperbelt Leadvision</strong> · Assistant local</span>
-   <span class="shortcut">Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne</span>
-  </div>
- </div>
+<footer>
+© 2026 Copperbelt Leadvision — Lubumbashi, RDC (Africa/Maputo).
 </footer>
 
-</div>
-
 <script>
-/*
-  IMPORTANT :
-  Cette interface utilise le moteur local déjà intégré.
-  Pour conserver ses connaissances, garde le tableau KNOWLEDGE
-  et les fonctions generateReply(), remember(), detectIntent()
-  de ton ancien assistant.
-*/
+"use strict";
 
-/* ==================================================
-   MOTEUR LOCAL DE CONNAISSANCES
-   Remplace cette zone par le moteur local précédent.
-================================================== */
+// =====================================================
+// 1. CONFIGURATION IA
+// =====================================================
 
-/* Détection de thèmes et réponses de secours.
-   Le moteur KNOWLEDGE de la version précédente peut
-   être conservé en remplaçant generateReply ci-dessous. */
+const API_KEY = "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";
 
-const LOCAL_ANSWERS = [
- {
-  id:"leadership",
-  keys:["leadership","leader","dirigeant","diriger"],
-  title:"Leadership",
-  text:"Le leadership consiste à mobiliser des personnes autour d'une vision commune. Il repose sur l'intégrité, la communication, l'écoute, la capacité de décision et l'exemplarité."
- },
- {
-  id:"management",
-  keys:["management","manager","gestion","entreprise","performance"],
-  title:"Management",
-  text:"Le management consiste à organiser les ressources, les équipes et les processus afin d'atteindre des objectifs. Il nécessite une planification claire, une répartition des responsabilités et une évaluation régulière des résultats."
- },
- {
-  id:"mining",
-  keys:["mine","minier","miniere","mines","cuivre","cobalt","minerai"],
-  title:"Gouvernance minière",
-  text:"La gouvernance minière concerne la transparence, la responsabilité, la protection de l'environnement, les retombées économiques et les relations avec les communautés."
- },
- {
-  id:"strategy",
-  keys:["strategie","strategique","planification","developpement"],
-  title:"Stratégie",
-  text:"Une stratégie efficace repose sur un diagnostic, des objectifs mesurables, des priorités, des ressources adaptées et un suivi des résultats."
- },
- {
-  id:"partnership",
-  keys:["partenariat","partenaire","collaboration","cooperation"],
-  title:"Partenariats",
-  text:"Un partenariat stratégique nécessite des objectifs communs, une vérification des partenaires, des responsabilités précises et des engagements clairement formalisés."
- },
- {
-  id:"conflict",
-  keys:["conflit","crise","mediation","paix","dialogue"],
-  title:"Gestion des conflits",
-  text:"La gestion des conflits demande d'écouter les parties, d'identifier les causes profondes, de faciliter le dialogue et de construire des engagements concrets."
- },
- {
-  id:"investment",
-  keys:["investissement","investir","investisseur","financement"],
-  title:"Investissement",
-  text:"Un investissement doit être évalué selon sa faisabilité, son marché, ses coûts, ses risques, ses ressources et sa rentabilité attendue."
- }
-];
+const AI_CONFIG = {
+  groqChatUrl:"https://api.groq.com/openai/v1/chat/completions",
+  groqModel:"openai/gpt-oss-120b",
+  geminiBaseUrl:"https://generativelanguage.googleapis.com/v1beta/models",
+  geminiModel:"gemini-2.5-flash",
+  temperature:0.6,
+  top_p:0.95,
+  maxCompletionTokens:2048,
+  reasoningEffort:"high",
+  timeoutMs:60000
+};
 
-function cleanText(t){
- return String(t).toLowerCase()
- .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
- .replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+let resolvedGroqModel = AI_CONFIG.groqModel;
+
+// =====================================================
+// 2. BASE DE CONNAISSANCES OFFICIELLE
+// =====================================================
+
+const CL_KNOWLEDGE = {
+  cabinet:"Copperbelt Leadvision — Bureau de consultance en leadership et stratégies, basé à Lubumbashi, RDC (fuseau Africa/Maputo).",
+
+  phone:"+243 977 256 676",
+
+  whatsappDirect:"https://wa.me/243977256676",
+
+  social:{
+    facebook:"https://www.facebook.com/share/1AMy1WUjHP/",
+    whatsappGroup:"https://chat.whatsapp.com/BafDBJQms8z72hcfHuMv8b?s=cl&p=a&iam=2",
+    instagram:"https://www.instagram.com/copperbelt_leadvision?cnvx=MTh0bGgya3duYjEybQ=="
+  },
+
+  pages:{
+    accueil:"index.html",
+    domaines:"nos livrables.html",
+    leadership:"leadership-transformationnel.html",
+    management:"management-entreprises.html",
+    conflits:"resolution-conflits.html",
+    corporate:"strategies-corporate.html",
+    miniere:"gouvernance-miniere.html",
+    partenariats:"partenariats-investissement.html",
+    formulaire:"formulaire.html",
+    inscription:"inscription.html",
+    connexion:"connexion.html"
+  },
+
+  sectionLabel:"Nos domaines d'expertises",
+
+  domains:[
+    {
+      code:"01",
+      title:"Leadership transformationnel",
+      page:"leadership-transformationnel.html",
+      quote:"La réussite, tout comme l'échec de tout, dépend essentiellement du leadership.",
+      prestations:[
+        "01 Diagnostic institutionnel (visite physique ou guidée en ligne, rapport état des lieux/recommandations/stratégies)",
+        "02 Plan de croissance stratégique",
+        "03 Plan de développement institutionnel",
+        "04 Plan de gouvernance institutionnelle (profils, capital humain, RH, outils digitaux)",
+        "05 Formations (leadership transformationnel, organisationnel, des affaires, féminin, pastoral, etc.)"
+      ]
+    },
+    {
+      code:"02",
+      title:"Management des entreprises",
+      page:"management-entreprises.html",
+      quote:"Des ressources se dissipent faute d'un management éclairé.",
+      prestations:[
+        "01 Création et formalisation d'entreprises",
+        "02 Production et certification des états financiers et business plans",
+        "03 Digitalisation des opérations d'entreprises",
+        "04 Audit, suivi & évaluation",
+        "05 Formations"
+      ]
+    },
+    {
+      code:"03",
+      title:"Résolution des conflits et peacebuilding",
+      page:"resolution-conflits.html",
+      quote:"La paix, c'est le pain et le pain, c'est la paix.",
+      prestations:[
+        "01 Résolution des conflits",
+        "02 Médiation et négociation",
+        "03 Production d'outils d'appui à la résolution de conflit",
+        "04 Formations"
+      ]
+    },
+    {
+      code:"04",
+      title:"Stratégies corporate",
+      page:"strategies-corporate.html",
+      quote:"Une réussite permanente résulte d'une amélioration permanente.",
+      prestations:[
+        "01 Diagnostic personnel et corporate",
+        "02 Plan de croissance corporate",
+        "03 Stratégies psycho-sociales en entreprise",
+        "04 Business développement",
+        "05 Gouvernance corporate",
+        "06 Formulation & Coaching"
+      ]
+    },
+    {
+      code:"05",
+      title:"Gouvernance minière",
+      page:"gouvernance-miniere.html",
+      quote:"Ressources naturelles, malédiction ou bénédiction ?",
+      prestations:[
+        "01 Études de faisabilité des projets miniers",
+        "02 Élaboration de business plans miniers et projets de transformation minière",
+        "03 Conseils en négociation minière",
+        "04 Conseils, stratégies et rédaction de contrats miniers",
+        "05 Élaboration de cahiers des charges communautaires",
+        "06 Mining joint ventures & investissements",
+        "07 Due diligence",
+        "08 Conseils et élaboration de plans de réhabilitation environnementale",
+        "09 Conseils et planification de l'après-mine",
+        "10 Formations"
+      ]
+    },
+    {
+      code:"06",
+      title:"Partenariats et investissement",
+      page:"partenariats-investissement.html",
+      quote:"Un carnet d'adresses riche vaut une richesse elle-même.",
+      prestations:[
+        "01 Diagnostic institutionnel",
+        "02 Identification de partenaires et réseautage",
+        "03 Représentation d'affaires, joint-ventures et consortiums",
+        "04 Organisation de rencontres d'affaires B2B",
+        "05 Market Entry et expansion internationale",
+        "06 Formations"
+      ]
+    }
+  ],
+
+  zoneInfluence:{
+    Amerique:["États-Unis","Canada","Brésil"],
+    Afrique:["Afrique du Sud","Zambie","Angola","Kenya","République démocratique du Congo","Ouganda","Tanzanie","Maroc","Égypte"],
+    Asie:["Chine","Émirats arabes unis","Inde","Qatar","Japon","Corée du Sud","Arabie saoudite"],
+    Europe:["Belgique","France","Allemagne","Royaume-Uni","Suisse","Turquie"]
+  },
+
+  requestProcess:{
+    page:"formulaire.html",
+    fields:["Nom","Postnom","Numéro de téléphone","Adresse e-mail","Service souhaité"],
+    recipient:"binbitangaloomar@gmail.com"
+  }
+};
+
+// =====================================================
+// 3. INSTRUCTIONS DU MODÈLE
+// =====================================================
+
+const SYSTEM_PROMPT = `
+IDENTITÉ :
+
+Tu es Copperbelt Leadvision AI, l'assistant conversationnel officiel
+du cabinet Copperbelt Leadvision, basé à Lubumbashi en RDC.
+
+Tu es accueillant, professionnel, intelligent et naturel.
+
+MISSION :
+
+Comprendre les demandes des visiteurs, identifier leurs besoins,
+présenter les prestations adaptées et les orienter vers le cabinet.
+
+GESTION DE LA CONVERSATION :
+
+- Comprends la question dans son contexte.
+- Tiens compte des messages précédents.
+- Comprends les synonymes et les fautes de frappe.
+- Réponds directement à la demande.
+- Ne récite pas des réponses toutes faites.
+- Si la personne demande de l'aide, demande-lui son besoin.
+- Si elle dit merci, réponds naturellement.
+- Ne recommence pas systématiquement les salutations.
+
+DOMAINES :
+
+1. Leadership transformationnel :
+Diagnostic institutionnel, croissance stratégique, développement
+institutionnel, gouvernance et formations.
+
+2. Management des entreprises :
+Création et formalisation, états financiers, business plans,
+digitalisation, audit, suivi, évaluation et formations.
+
+3. Résolution des conflits et peacebuilding :
+Résolution des conflits, médiation, négociation, outils d'appui
+et formations.
+
+4. Stratégies corporate :
+Diagnostic, croissance corporate, stratégies psychosociales,
+business développement, gouvernance, formulation et coaching.
+
+5. Gouvernance minière :
+Études de faisabilité, business plans miniers, négociation,
+contrats miniers, cahiers des charges, joint-ventures,
+due diligence, réhabilitation environnementale et après-mine.
+
+6. Partenariats et investissement :
+Diagnostic, identification de partenaires, réseautage,
+représentation d'affaires, joint-ventures, rencontres B2B,
+Market Entry et expansion internationale.
+
+CONTACTS ET RÉSEAUX SOCIAUX :
+
+Téléphone : +243 977 256 676
+WhatsApp direct : ${CL_KNOWLEDGE.whatsappDirect}
+Facebook : ${CL_KNOWLEDGE.social.facebook}
+Instagram : ${CL_KNOWLEDGE.social.instagram}
+Groupe WhatsApp : ${CL_KNOWLEDGE.social.whatsappGroup}
+
+RÈGLE OBLIGATOIRE POUR LES LIENS :
+
+Quand une personne demande à rejoindre, consulter ou contacter
+Copperbelt Leadvision sur un réseau social, donne une courte
+explication et ajoute le marqueur correspondant à la fin de ta réponse.
+
+Marqueurs autorisés :
+
+[CL_LINK:whatsapp]
+[CL_LINK:facebook]
+[CL_LINK:instagram]
+[CL_LINK:whatsapp-group]
+
+Exemples :
+
+Si la personne demande le WhatsApp du cabinet :
+Réponds avec une phrase utile et ajoute :
+[CL_LINK:whatsapp]
+
+Si elle demande la page Facebook :
+Ajoute :
+[CL_LINK:facebook]
+
+Si elle demande Instagram :
+Ajoute :
+[CL_LINK:instagram]
+
+Si elle demande le groupe WhatsApp :
+Ajoute :
+[CL_LINK:whatsapp-group]
+
+Si elle demande tous les réseaux sociaux, ajoute les quatre marqueurs
+correspondants.
+
+Si elle demande comment contacter le cabinet, privilégie le bouton
+WhatsApp et communique aussi le numéro officiel.
+
+N'invente jamais de liens. Utilise uniquement les liens officiels
+ci-dessus.
+
+PROCÉDURE DE DEMANDE :
+
+Le formulaire officiel est formulaire.html.
+Les informations demandées sont : nom, postnom, numéro de téléphone,
+adresse e-mail et service souhaité.
+
+RÈGLES :
+
+- Réponds dans la langue du visiteur.
+- Sois précis, naturel et professionnel.
+- Généralement 2 à 5 phrases.
+- Ne donne jamais de prix, délais ou garanties inventés.
+- Ne prétends pas avoir envoyé une demande.
+- Si une information manque, dis-le clairement.
+- Une demande ambiguë mérite une question de clarification.
+- Refuse poliment les sujets réellement sans rapport avec
+  les activités du cabinet.
+- Utilise toujours l'expression « Nos domaines d'expertises ».
+
+BASE OFFICIELLE :
+
+${JSON.stringify(CL_KNOWLEDGE)}
+
+Réponds à la question réelle du visiteur.
+Ne montre jamais tes raisonnements internes.
+`;
+
+// =====================================================
+// 4. ÉLÉMENTS DE L'INTERFACE
+// =====================================================
+
+const messagesEl = document.getElementById("messages");
+const chatForm = document.getElementById("chatForm");
+const promptInput = document.getElementById("promptInput");
+const clearChatBtn = document.getElementById("clearChatBtn");
+const statusBadge = document.getElementById("statusBadge");
+const sendBtn = document.getElementById("sendBtn");
+
+let history = [];
+let isSending = false;
+
+function detectProvider(key) {
+  const trimmed = String(key || "").trim();
+
+  if (!trimmed || trimmed === "COLLEZ_VOTRE_CLE_API_ICI") {
+    return null;
+  }
+
+  if (trimmed.startsWith("gsk_")) return "groq";
+  if (trimmed.startsWith("AIza")) return "gemini";
+
+  return "groq";
 }
 
-function generateReply(question){
- const q=cleanText(question);
-
- if(/\b(bonjour|bonsoir|salut|hello)\b/.test(q)){
-  return {html:"Bonjour et bienvenue chez Copperbelt Leadvision AI. Quel sujet stratégique souhaitez-vous explorer aujourd'hui ?",topic:null};
- }
-
- if(/\b(merci|super merci)\b/.test(q)){
-  return {html:"Avec plaisir ! Je suis disponible pour poursuivre notre réflexion.",topic:lastTopic};
- }
-
- if(/\b(contact|whatsapp|telephone|numero)\b/.test(q)){
-  return {html:'Vous pouvez contacter Copperbelt Leadvision sur WhatsApp au <strong>+243 977 256 676</strong>. <a href="https://wa.me/243977256676" target="_blank" rel="noopener">Contacter sur WhatsApp</a>',topic:"contact"};
- }
-
- const follow=/\b(explique davantage|developpe|continue|plus de details|et les avantages|donne un exemple)\b/.test(q);
-
- if(follow && lastTopic){
-  const previous=LOCAL_ANSWERS.find(x=>x.id===lastTopic);
-  if(previous){
-   return {
-    html:`<span class="answer-title">${previous.title} — approfondissement</span>${previous.text}<br><br><strong>Conseil :</strong> transformez ces principes en objectifs concrets, en actions mesurables et en mécanismes de suivi.`,
-    topic:previous.id
-   };
+function syncStatusBadge(text) {
+  if (text) {
+    statusBadge.textContent = text;
+    return;
   }
- }
 
- let best=null,score=0;
+  const provider = detectProvider(API_KEY);
 
- LOCAL_ANSWERS.forEach(item=>{
-  let current=0;
-  item.keys.forEach(key=>{
-   if(q.includes(cleanText(key)))current+=3;
-  });
-  if(q.includes(cleanText(item.title)))current+=4;
-  if(current>score){score=current;best=item;}
- });
+  statusBadge.textContent = provider
+    ? `IA prête (${provider})`
+    : "Clé manquante";
+}
 
- if(!best || score<3){
+// =====================================================
+// 5. BOUTONS DE LIENS INTÉGRÉS
+// =====================================================
+
+const CL_LINKS = {
+  whatsapp: {
+    label:"Contacter sur WhatsApp",
+    icon:"fab fa-whatsapp",
+    url:CL_KNOWLEDGE.whatsappDirect,
+    className:"whatsapp"
+  },
+
+  facebook: {
+    label:"Visiter notre Facebook",
+    icon:"fab fa-facebook-f",
+    url:CL_KNOWLEDGE.social.facebook,
+    className:"facebook"
+  },
+
+  instagram: {
+    label:"Visiter notre Instagram",
+    icon:"fab fa-instagram",
+    url:CL_KNOWLEDGE.social.instagram,
+    className:"instagram"
+  },
+
+  "whatsapp-group": {
+    label:"Rejoindre notre groupe WhatsApp",
+    icon:"fab fa-whatsapp",
+    url:CL_KNOWLEDGE.social.whatsappGroup,
+    className:"group"
+  }
+};
+
+function extractLinkMarkers(text) {
+  const markers = [];
+  const pattern = /\[CL_LINK:(whatsapp|facebook|instagram|whatsapp-group)\]/gi;
+
+  let match;
+
+  while ((match = pattern.exec(text)) !== null) {
+    const key = match[1].toLowerCase();
+
+    if (!markers.includes(key)) {
+      markers.push(key);
+    }
+  }
+
+  const cleanText = text.replace(pattern, "").trim();
+
   return {
-   html:"Je ne dispose pas encore d'informations suffisantes pour répondre précisément. Essayez une question portant sur le leadership, le management, la stratégie, la gouvernance minière, les partenariats, les conflits ou l'investissement.",
-   topic:null
+    text:cleanText,
+    links:markers
   };
- }
-
- return {html:`<span class="answer-title">${best.title}</span>${best.text}<br><br><strong>Perspective stratégique :</strong> la qualité des résultats dépend de la cohérence entre la vision, les décisions et l'exécution.`,topic:best.id};
 }
 
-/* ==================================================
-   INTERFACE CONVERSATIONNELLE
-================================================== */
+function createActionButtons(row, links) {
+  if (!links.length) return;
 
-const messages=document.getElementById("messages");
-const chatArea=document.getElementById("chatArea");
-const input=document.getElementById("userInput");
-const sendBtn=document.getElementById("sendBtn");
+  const container = document.createElement("div");
+  container.className = "action-links";
 
-let conversation=[];
-let lastTopic=null;
-let busy=false;
+  links.forEach(key => {
+    const item = CL_LINKS[key];
 
-function addMessage(text,type,isHTML=false){
- const welcome=document.getElementById("welcome");
- if(welcome)welcome.remove();
+    if (!item) return;
 
- const row=document.createElement("div");
- row.className="message "+type;
+    const link = document.createElement("a");
 
- const avatar=document.createElement("div");
- avatar.className="msg-avatar";
- avatar.innerHTML=type==="user"
- ?'<i class="fa-solid fa-user"></i>'
- :'<i class="fa-solid fa-brain"></i>';
+    link.className = `action-link ${item.className}`;
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
 
- const content=document.createElement("div");
- content.className="msg-content";
+    const icon = document.createElement("i");
+    icon.className = item.icon;
 
- const author=document.createElement("div");
- author.className="msg-author";
- author.textContent=type==="user"?"Vous":"Copperbelt Leadvision AI";
+    const label = document.createElement("span");
+    label.textContent = item.label;
 
- const bubble=document.createElement("div");
- bubble.className="bubble";
- bubble.innerHTML=isHTML?text:escapeHTML(text).replace(/\n/g,"<br>");
+    link.append(icon, label);
+    container.appendChild(link);
+  });
 
- content.appendChild(author);
- content.appendChild(bubble);
-
- if(type==="assistant"){
-  const actions=document.createElement("div");
-  actions.className="message-actions";
-
-  const copy=document.createElement("button");
-  copy.innerHTML='<i class="fa-regular fa-copy"></i> Copier';
-  copy.onclick=()=>{
-   navigator.clipboard?.writeText(bubble.innerText).then(()=>{
-    copy.innerHTML='<i class="fa-solid fa-check"></i> Copié';
-   }).catch(()=>{copy.textContent="Copie indisponible"});
-  };
-
-  actions.appendChild(copy);
-  content.appendChild(actions);
- }
-
- row.appendChild(avatar);
- row.appendChild(content);
- messages.appendChild(row);
-
- scrollToBottom();
+  if (container.children.length) {
+    row.appendChild(container);
+  }
 }
 
-function escapeHTML(t){
- return String(t).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[c]));
+// =====================================================
+// 6. AFFICHAGE DES MESSAGES
+// =====================================================
+
+function scrollToBottom() {
+  requestAnimationFrame(() => {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  });
 }
 
-function showTyping(){
- const row=document.createElement("div");
- row.className="message";
- row.id="typing";
- row.innerHTML=`
-  <div class="msg-avatar"><i class="fa-solid fa-brain"></i></div>
-  <div class="msg-content">
-   <div class="msg-author">Copperbelt Leadvision AI</div>
-   <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>
-  </div>`;
- messages.appendChild(row);
- scrollToBottom();
-}
+function appendMessage(role, text, extraClass = "") {
+  const row = document.createElement("div");
+  row.className = "msg-row";
 
-function scrollToBottom(){
- requestAnimationFrame(()=>{
-  chatArea.scrollTo({top:chatArea.scrollHeight,behavior:"smooth"});
- });
-}
+  const div = document.createElement("div");
+  div.className = `msg ${role} ${extraClass}`.trim();
 
-function sendMessage(){
- const question=input.value.trim();
- if(!question || busy)return;
+  let cleanText = text;
+  let links = [];
 
- input.value="";
- input.style.height="auto";
-
- addMessage(question,"user");
- conversation.push({role:"user",text:question});
-
- busy=true;
- sendBtn.disabled=true;
- showTyping();
-
- setTimeout(()=>{
-  try{
-   const result=generateReply(question);
-   document.getElementById("typing")?.remove();
-
-   addMessage(result.html,"assistant",true);
-   conversation.push({role:"assistant",text:result.html});
-
-   if(result.topic)lastTopic=result.topic;
-
-  }catch(e){
-   document.getElementById("typing")?.remove();
-   addMessage("Une erreur est survenue. Veuillez reformuler votre question.","assistant");
+  if (role === "assistant" && !extraClass.includes("thinking")) {
+    const parsed = extractLinkMarkers(text);
+    cleanText = parsed.text;
+    links = parsed.links;
   }
 
-  busy=false;
-  sendBtn.disabled=false;
-  input.focus();
- },Math.min(1100,350+question.length*4));
+  div.textContent = cleanText;
+  row.appendChild(div);
+
+  if (role === "assistant" && !extraClass.includes("thinking")) {
+    createActionButtons(row, links);
+    addCopyButton(row, cleanText);
+  }
+
+  messagesEl.appendChild(row);
+  scrollToBottom();
+
+  return div;
 }
 
-function sendQuickQuestion(question){
- input.value=question;
- sendMessage();
+function addCopyButton(row, text) {
+  const meta = document.createElement("div");
+  meta.className = "msg-meta";
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "copy-btn";
+  button.innerHTML = '<i class="far fa-copy"></i> Copier';
+
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+
+      button.innerHTML = '<i class="fas fa-check"></i> Copié';
+
+      setTimeout(() => {
+        button.innerHTML = '<i class="far fa-copy"></i> Copier';
+      },1500);
+
+    } catch {
+      button.textContent = "Copie indisponible";
+    }
+  });
+
+  meta.appendChild(button);
+  row.appendChild(meta);
 }
 
-function resetChat(){
- conversation=[];
- lastTopic=null;
- messages.innerHTML=`
- <div class="welcome" id="welcome">
-  <div class="welcome-logo"><i class="fa-solid fa-brain"></i></div>
-  <h1>Bonjour, bienvenue chez<br><span>Copperbelt Leadvision.</span></h1>
-  <p>Je suis votre assistant stratégique. Explorez des idées, analysez des défis et approfondissez vos connaissances en leadership, management et gouvernance.</p>
-  <div class="suggestions-title">Commencer une conversation</div>
-  <div class="suggestions">
-   <button class="suggestion" onclick="sendQuickQuestion('Comment devenir un leader efficace ?')"><span class="suggestion-icon"><i class="fa-solid fa-chess-king"></i></span><span><strong>Leadership</strong><small>Développer sa vision</small></span></button>
-   <button class="suggestion" onclick="sendQuickQuestion('Comment améliorer la performance d’une entreprise ?')"><span class="suggestion-icon"><i class="fa-solid fa-chart-line"></i></span><span><strong>Management</strong><small>Améliorer les résultats</small></span></button>
-   <button class="suggestion" onclick="sendQuickQuestion('Quels sont les défis de la gouvernance minière ?')"><span class="suggestion-icon"><i class="fa-solid fa-mountain"></i></span><span><strong>Gouvernance minière</strong><small>Comprendre les enjeux</small></span></button>
-   <button class="suggestion" onclick="sendQuickQuestion('Comment construire un partenariat stratégique ?')"><span class="suggestion-icon"><i class="fa-solid fa-handshake"></i></span><span><strong>Partenariats</strong><small>Construire des collaborations</small></span></button>
-  </div>
- </div>`;
+// =====================================================
+// 7. CONNEXION API
+// =====================================================
+
+async function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    AI_CONFIG.timeoutMs
+  );
+
+  try {
+    return await fetch(url, {
+      ...options,
+      signal:controller.signal
+    });
+
+  } catch(error) {
+    if (error.name === "AbortError") {
+      throw new Error("Le modèle met trop de temps à répondre. Réessayez.");
+    }
+
+    throw error;
+
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-input.addEventListener("input",()=>{
- input.style.height="auto";
- input.style.height=Math.min(input.scrollHeight,125)+"px";
+// =====================================================
+// 8. HISTORIQUE DE CONVERSATION
+// =====================================================
+
+function buildConversationMessages() {
+  return [
+    {
+      role:"system",
+      content:SYSTEM_PROMPT
+    },
+
+    ...history.slice(-20).map(message => ({
+      role:message.role,
+      content:message.content
+    }))
+  ];
+}
+
+// =====================================================
+// 9. GROQ GPT-OSS 120B
+// =====================================================
+
+async function callGroqChat(key, model) {
+  const response = await fetchWithTimeout(
+    AI_CONFIG.groqChatUrl,
+    {
+      method:"POST",
+
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":`Bearer ${key}`
+      },
+
+      body:JSON.stringify({
+        model:model,
+        messages:buildConversationMessages(),
+        temperature:AI_CONFIG.temperature,
+        top_p:AI_CONFIG.top_p,
+        max_completion_tokens:AI_CONFIG.maxCompletionTokens,
+        reasoning_effort:AI_CONFIG.reasoningEffort,
+        include_reasoning:false,
+        stream:false
+      })
+    }
+  );
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    const detail =
+      data?.error?.message ||
+      data?.message ||
+      response.statusText ||
+      "Erreur inconnue";
+
+    const error = new Error(
+      `Erreur Groq ${response.status} : ${detail}`
+    );
+
+    error.status = response.status;
+    throw error;
+  }
+
+  const answer = data?.choices?.[0]?.message?.content;
+
+  if (typeof answer !== "string" || !answer.trim()) {
+    throw new Error("Groq n'a retourné aucune réponse.");
+  }
+
+  return answer.trim();
+}
+
+// =====================================================
+// 10. GEMINI
+// =====================================================
+
+async function callGeminiChat(key) {
+  const url =
+    `${AI_CONFIG.geminiBaseUrl}/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(key)}`;
+
+  const contents = history.map(message => ({
+    role:message.role === "assistant" ? "model" : "user",
+    parts:[{text:message.content}]
+  }));
+
+  const response = await fetchWithTimeout(url, {
+    method:"POST",
+
+    headers:{
+      "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify({
+      system_instruction:{
+        parts:[{text:SYSTEM_PROMPT}]
+      },
+
+      contents,
+
+      generationConfig:{
+        temperature:AI_CONFIG.temperature,
+        maxOutputTokens:AI_CONFIG.maxCompletionTokens
+      }
+    })
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    const detail =
+      data?.error?.message ||
+      response.statusText ||
+      "Erreur inconnue";
+
+    throw new Error(`Gemini ${response.status} : ${detail}`);
+  }
+
+  const answer = data?.candidates?.[0]?.content?.parts
+    ?.map(part => part.text || "")
+    .join("")
+    .trim();
+
+  if (!answer) {
+    throw new Error("Gemini n'a retourné aucune réponse.");
+  }
+
+  return answer;
+}
+
+// =====================================================
+// 11. APPEL PRINCIPAL
+// =====================================================
+
+async function askAI() {
+  const key = (API_KEY || "").trim();
+  const provider = detectProvider(key);
+
+  if (!provider) {
+    throw new Error("Clé API absente ou incorrecte.");
+  }
+
+  if (provider === "groq") {
+    return await callGroqChat(key, resolvedGroqModel);
+  }
+
+  if (provider === "gemini") {
+    return await callGeminiChat(key);
+  }
+
+  throw new Error("Fournisseur IA non reconnu.");
+}
+
+// =====================================================
+// 12. NETTOYAGE DES RÉPONSES
+// =====================================================
+
+function sanitizeReply(text) {
+  return String(text || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi,"")
+    .replace(/<\|[^|]+\|>/g,"")
+    .replace(/\b(les\s+)?(six|6)\s+domaines(\s+d['’]expertise(s)?)?\b/gi,
+      "Nos domaines d'expertises")
+    .trim();
+}
+
+// =====================================================
+// 13. ENVOI DES MESSAGES
+// =====================================================
+
+async function sendMessage(text) {
+  if (isSending || !text.trim()) return;
+
+  const userText = text.trim();
+
+  appendMessage("user", userText);
+
+  history.push({
+    role:"user",
+    content:userText
+  });
+
+  if (history.length > 20) {
+    history = history.slice(-20);
+  }
+
+  isSending = true;
+
+  sendBtn.disabled = true;
+  promptInput.disabled = true;
+  clearChatBtn.disabled = true;
+
+  syncStatusBadge("Analyse intelligente...");
+
+  const thinkingNode = appendMessage(
+    "assistant",
+    "Je réfléchis à votre demande...",
+    "thinking"
+  );
+
+  try {
+    const rawReply = await askAI();
+    const reply = sanitizeReply(rawReply);
+
+    if (!reply) {
+      throw new Error("Aucune réponse exploitable reçue.");
+    }
+
+    // Extraire les marqueurs et préparer les boutons.
+    const parsed = extractLinkMarkers(reply);
+
+    thinkingNode.classList.remove("thinking");
+    thinkingNode.textContent = parsed.text;
+
+    const row = thinkingNode.parentElement;
+
+    createActionButtons(row, parsed.links);
+    addCopyButton(row, parsed.text);
+
+    history.push({
+      role:"assistant",
+      content:reply
+    });
+
+    if (history.length > 20) {
+      history = history.slice(-20);
+    }
+
+    syncStatusBadge("IA connectée");
+
+  } catch(error) {
+    history.pop();
+
+    thinkingNode.classList.remove("thinking");
+    thinkingNode.classList.add("error");
+
+    let message =
+      "Une erreur est survenue pendant la connexion à l'intelligence artificielle.";
+
+    if (error.message.includes("401")) {
+      message = "La clé API est invalide ou révoquée. Vérifiez votre clé.";
+    } else if (error.message.includes("403")) {
+      message = "L'accès au modèle a été refusé.";
+    } else if (error.message.includes("404")) {
+      message = "Le modèle demandé n'est pas disponible.";
+    } else if (error.message.includes("429")) {
+      message = "La limite de requêtes API a été atteinte. Réessayez plus tard.";
+    } else if (
+      error.message.includes("Failed to fetch") ||
+      error.message.includes("NetworkError")
+    ) {
+      message = "Impossible de joindre le serveur IA. Vérifiez Internet.";
+    } else if (error.message) {
+      message = error.message;
+    }
+
+    thinkingNode.textContent =
+      message +
+      "\n\nVous pouvez nous joindre au +243 977 256 676.";
+
+    syncStatusBadge("Erreur de connexion");
+
+    console.error("Copperbelt AI :",error);
+
+  } finally {
+    isSending = false;
+
+    sendBtn.disabled = false;
+    promptInput.disabled = false;
+    clearChatBtn.disabled = false;
+
+    promptInput.focus();
+    scrollToBottom();
+  }
+}
+
+// =====================================================
+// 14. FORMULAIRE ET SAISIE
+// =====================================================
+
+chatForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (isSending) return;
+
+  const text = promptInput.value.trim();
+
+  if (!text) return;
+
+  promptInput.value = "";
+  promptInput.style.height = "46px";
+
+  await sendMessage(text);
 });
 
-input.addEventListener("keydown",e=>{
- if(e.key==="Enter" && !e.shiftKey){
-  e.preventDefault();
-  sendMessage();
- }
+promptInput.addEventListener("keydown", event => {
+  if (
+    event.key === "Enter" &&
+    !event.shiftKey &&
+    !event.isComposing
+  ) {
+    event.preventDefault();
+
+    if (!isSending) {
+      chatForm.requestSubmit();
+    }
+  }
 });
+
+promptInput.addEventListener("input", () => {
+  promptInput.style.height = "46px";
+
+  promptInput.style.height =
+    Math.min(promptInput.scrollHeight,120) + "px";
+});
+
+// =====================================================
+// 15. EFFACER LA CONVERSATION
+// =====================================================
+
+clearChatBtn.addEventListener("click", () => {
+  if (isSending) return;
+
+  history = [];
+  messagesEl.replaceChildren();
+
+  promptInput.value = "";
+  promptInput.style.height = "46px";
+
+  syncStatusBadge("Nouvelle conversation");
+
+  // Le message de bienvenue est réaffiché.
+  showWelcomeMessage();
+
+  promptInput.focus();
+});
+
+// =====================================================
+// 16. MESSAGE DE BIENVENUE AUTOMATIQUE
+// =====================================================
+
+function showWelcomeMessage() {
+  const welcome =
+    "Bonjour et bienvenue chez Copperbelt Leadvision ! Je suis votre assistant virtuel. En quoi puis-je vous aider aujourd'hui ?";
+
+  appendMessage("assistant",welcome);
+}
+
+// =====================================================
+// 17. INITIALISATION
+// =====================================================
+
+window.addEventListener("load", () => {
+  syncStatusBadge();
+
+  // L'assistant prend la parole dès l'ouverture.
+  showWelcomeMessage();
+
+  promptInput.focus();
+});
+
 </script>
+
 </body>
 </html>
