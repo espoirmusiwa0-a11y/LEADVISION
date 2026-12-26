@@ -4,1095 +4,767 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102536">
-
+<meta name="theme-color" content="#f8f9fb">
 <title>Copperbelt Leadvision AI</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root {
-  --navy: #102536;
-  --navy-light: #19394e;
-  --gold: #c5a267;
-  --cream: #f7f6f2;
-  --white: #ffffff;
-  --text: #263746;
-  --muted: #84919a;
-  --border: #e8e9e9;
-  --green: #239b69;
-  --red: #c74646;
+:root{
+  --navy:#102536;
+  --navy2:#193b50;
+  --gold:#bd9556;
+  --gold-light:#e7d3ad;
+  --bg:#f8f9fb;
+  --surface:#ffffff;
+  --text:#243746;
+  --muted:#8b969f;
+  --line:#e9edf0;
+  --user:#edf3f6;
+  --shadow:0 8px 35px rgba(21,43,59,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+ font-family:'Plus Jakarta Sans','DM Sans',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.app{
+ width:100%;
+ height:100dvh;
+ display:flex;
+ flex-direction:column;
+ background:var(--bg);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* HEADER */
+.header{
+ height:75px;
+ flex-shrink:0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 5.5%;
+ background:rgba(255,255,255,.92);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(15px);
+ z-index:5;
 }
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--cream);
-  color: var(--text);
-  min-height: 100vh;
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ min-width:0;
 }
-
-/* PAGE DE PRÉSENTATION */
-
-.page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 20px;
-  text-align: center;
+.logo{
+ width:43px;height:43px;
+ border-radius:14px;
+ background:linear-gradient(145deg,#193c51,#102536);
+ display:grid;place-items:center;
+ color:var(--gold-light);
+ font-size:19px;
+ box-shadow:0 5px 13px #10253620;
+ flex-shrink:0;
 }
-
-.page-content {
-  max-width: 700px;
+.brand-name{
+ font-size:15px;
+ font-weight:800;
+ color:var(--navy);
+ letter-spacing:-.5px;
 }
-
-.logo-circle {
-  width: 95px;
-  height: 95px;
-  margin: 0 auto 25px;
-  border-radius: 50%;
-  background: var(--navy);
-  border: 3px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  font-size: 35px;
-  box-shadow: 0 10px 30px rgba(16,37,54,.15);
+.brand-name span{color:var(--gold)}
+.brand-sub{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:3px;
 }
-
-.page h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(30px, 5vw, 48px);
-  color: var(--navy);
-  margin-bottom: 15px;
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:10px;
 }
-
-.page p {
-  color: #687680;
-  line-height: 1.8;
-  margin-bottom: 25px;
+.online{
+ display:flex;align-items:center;gap:7px;
+ color:#5d8d72;font-size:11px;font-weight:700;
+ background:#edf7f0;padding:9px 12px;
+ border-radius:30px;
 }
-
-.open-main-chat {
-  background: var(--navy);
-  color: white;
-  border: none;
-  padding: 15px 25px;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .3s;
+.online-dot{
+ width:7px;height:7px;border-radius:50%;
+ background:#48ae72;
 }
-
-.open-main-chat:hover {
-  background: var(--navy-light);
-  transform: translateY(-2px);
+.header-btn{
+ height:39px;width:39px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:white;color:#71808b;
 }
+.header-btn:hover{background:#f4f6f7;color:var(--navy)}
 
-/* BOUTON FLOTTANT */
-
-.chat-launcher {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 65px;
-  height: 65px;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  background: var(--navy);
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  z-index: 1000;
-  box-shadow: 0 8px 30px rgba(16,37,54,.25);
-  transition: .3s;
+/* CONVERSATION */
+.chat-area{
+ flex:1;
+ min-height:0;
+ overflow-y:auto;
+ scroll-behavior:smooth;
 }
-
-.chat-launcher:hover {
-  transform: scale(1.07);
+.chat-inner{
+ width:100%;
+ max-width:790px;
+ margin:0 auto;
+ padding:35px 25px 40px;
 }
-
-.launcher-dot {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 13px;
-  height: 13px;
-  background: #25c481;
-  border: 2px solid white;
-  border-radius: 50%;
+.welcome{
+ text-align:center;
+ padding:55px 10px 30px;
+ animation:fade .5s ease;
 }
-
-/* FENÊTRE DE DISCUSSION */
-
-.chat-window {
-  position: fixed;
-  right: 25px;
-  bottom: 105px;
-  width: 390px;
-  height: min(620px, calc(100vh - 130px));
-  background: white;
-  border-radius: 15px;
-  overflow: hidden;
-  display: none;
-  flex-direction: column;
-  z-index: 999;
-  box-shadow: 0 15px 55px rgba(16,37,54,.20);
-  border: 1px solid #e5e5e5;
+@keyframes fade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-.chat-window.active {
-  display: flex;
-  animation: chatOpen .25s ease;
+.welcome-logo{
+ width:78px;height:78px;
+ margin:0 auto 23px;
+ border-radius:25px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#1b4258,#102536);
+ color:var(--gold-light);
+ font-size:30px;
+ box-shadow:0 15px 35px #10253622;
+ position:relative;
 }
-
-@keyframes chatOpen {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.welcome-logo:after{
+ content:"";
+ position:absolute;inset:-6px;
+ border:1px solid #bd955655;
+ border-radius:30px;
 }
-
-/* EN-TÊTE */
-
-.chat-header {
-  background: var(--navy);
-  color: white;
-  padding: 17px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
+.welcome h1{
+ font-size:clamp(25px,4vw,36px);
+ letter-spacing:-1.5px;
+ line-height:1.25;
+ color:var(--navy);
+ margin:0 0 13px;
+ font-weight:800;
 }
-
-.assistant-profile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.welcome h1 span{color:var(--gold)}
+.welcome p{
+ max-width:500px;
+ margin:0 auto;
+ color:#87939b;
+ font-size:13px;
+ line-height:1.9;
 }
-
-.assistant-avatar {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: white;
-  color: var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  border: 2px solid var(--gold);
+.suggestions-title{
+ margin:37px 0 13px;
+ text-align:left;
+ color:#87939b;
+ font-size:10px;
+ letter-spacing:1.3px;
+ font-weight:800;
+ text-transform:uppercase;
 }
-
-.assistant-name {
-  font-weight: 700;
-  font-size: 14px;
+.suggestions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+ max-width:610px;
+ margin:0 auto;
 }
-
-.assistant-status {
-  color: #b8d8c9;
-  font-size: 11px;
-  margin-top: 4px;
+.suggestion{
+ border:1px solid #e7ebee;
+ border-radius:15px;
+ background:white;
+ padding:16px;
+ text-align:left;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:var(--text);
+ transition:.2s;
+ min-width:0;
+ box-shadow:0 3px 10px #10253605;
 }
-
-.assistant-status i {
-  font-size: 7px;
-  margin-right: 4px;
-  color: #25c481;
+.suggestion:hover{
+ transform:translateY(-2px);
+ border-color:#d7c19c;
+ box-shadow:var(--shadow);
 }
-
-.header-actions {
-  display: flex;
-  gap: 8px;
+.suggestion-icon{
+ width:37px;height:37px;
+ border-radius:12px;
+ display:grid;place-items:center;
+ flex-shrink:0;
+ background:#f4f0e8;
+ color:#a7834d;
 }
-
-.header-actions button {
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 5px;
-  color: white;
-  background: rgba(255,255,255,.10);
-  cursor: pointer;
+.suggestion strong{
+ font-size:11px;display:block;
+ margin-bottom:4px;
 }
-
-.header-actions button:hover {
-  background: rgba(255,255,255,.2);
+.suggestion small{
+ color:#97a0a7;font-size:10px;
+ line-height:1.5;display:block;
 }
 
 /* MESSAGES */
+.message{
+ display:flex;
+ align-items:flex-start;
+ gap:13px;
+ margin:26px 0;
+ animation:fade .25s ease;
+}
+.message.user{
+ justify-content:flex-end;
+}
+.msg-avatar{
+ width:34px;height:34px;
+ flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:12px;
+ background:var(--navy);
+ color:var(--gold-light);
+ font-size:13px;
+}
+.message.user .msg-avatar{display:none}
+.msg-content{
+ max-width:85%;
+ min-width:0;
+}
+.message.user .msg-content{max-width:80%}
+.msg-author{
+ color:#9ba4aa;
+ font-size:10px;
+ font-weight:700;
+ margin:0 0 7px 3px;
+}
+.message.user .msg-author{text-align:right}
+.bubble{
+ background:white;
+ border:1px solid #edf0f2;
+ border-radius:4px 18px 18px 18px;
+ padding:16px 19px;
+ color:#344653;
+ font-size:13px;
+ line-height:1.85;
+ overflow-wrap:anywhere;
+ box-shadow:0 4px 14px #10253606;
+}
+.message.user .bubble{
+ background:#eaf0f3;
+ border:1px solid #e5ebee;
+ border-radius:18px 4px 18px 18px;
+ color:#203746;
+ box-shadow:none;
+}
+.bubble strong{color:#a47c43}
+.bubble .answer-title{
+ display:block;
+ font-size:14px;
+ font-weight:800;
+ color:var(--navy);
+ margin-bottom:9px;
+}
+.bubble ul,.bubble ol{
+ padding-left:21px;
+ margin:10px 0;
+}
+.bubble li{margin:6px 0}
+.bubble a{color:#a17b43;font-weight:700}
+.message-actions{
+ display:flex;gap:8px;
+ margin:8px 0 0 3px;
+}
+.message-actions button{
+ border:0;background:transparent;
+ color:#a0a9ae;font-size:11px;
+ padding:5px;
+}
+.message-actions button:hover{color:var(--navy)}
 
-.chat-messages {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 18px 14px;
-  background: #fafbfc;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  scroll-behavior: smooth;
+/* THINKING */
+.typing{
+ display:flex;align-items:center;gap:5px;
+ min-height:42px;
+}
+.typing span{
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#bd9556;
+ animation:pulse .8s infinite alternate;
+}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes pulse{
+ from{opacity:.3;transform:translateY(2px)}
+ to{opacity:1;transform:translateY(-3px)}
 }
 
-.message {
-  display: flex;
-  gap: 8px;
-  max-width: 92%;
-  align-items: flex-end;
+/* INPUT */
+.composer-wrap{
+ flex-shrink:0;
+ background:linear-gradient(to top,var(--bg) 80%,rgba(248,249,251,.9));
+ padding:15px 20px 18px;
 }
-
-.message.user {
-  align-self: flex-end;
-  flex-direction: row-reverse;
+.composer{
+ width:100%;
+ max-width:790px;
+ margin:0 auto;
 }
-
-.message.assistant {
-  align-self: flex-start;
+.input-box{
+ display:flex;
+ align-items:flex-end;
+ gap:12px;
+ background:white;
+ border:1px solid #e5e9ec;
+ border-radius:21px;
+ padding:12px 12px 12px 19px;
+ box-shadow:0 8px 30px rgba(21,43,59,.07);
+ transition:.2s;
 }
-
-.message-avatar {
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
+.input-box:focus-within{
+ border-color:#cbb18a;
+ box-shadow:0 8px 30px rgba(21,43,59,.09),0 0 0 3px #bd955610;
 }
-
-.message.user .message-avatar {
-  background: var(--gold);
-  color: var(--navy);
+#userInput{
+ flex:1;
+ min-width:0;
+ resize:none;
+ outline:0;
+ border:0;
+ background:transparent;
+ color:var(--text);
+ font-size:13px;
+ line-height:1.7;
+ min-height:35px;
+ max-height:125px;
+ padding:6px 0;
 }
-
-.message-content {
-  padding: 11px 13px;
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
+#userInput::placeholder{color:#a5adb3}
+.send-btn{
+ width:43px;height:43px;
+ flex-shrink:0;
+ border:0;border-radius:15px;
+ background:var(--navy);
+ color:var(--gold-light);
+ font-size:15px;
+ transition:.2s;
 }
-
-.message.assistant .message-content {
-  background: white;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-bottom-left-radius: 3px;
+.send-btn:hover{
+ background:#244b63;
+ transform:scale(1.04);
 }
-
-.message.user .message-content {
-  background: var(--navy);
-  color: white;
-  border-bottom-right-radius: 3px;
+.send-btn:disabled{opacity:.45}
+.composer-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:11px 5px 0;
+ color:#a0a9ae;
+ font-size:10px;
 }
-
-.message.error .message-content {
-  border-color: #e8b8b8;
-  background: #fff5f5;
-  color: #963b3b;
-}
-
-.message-time {
-  display: block;
-  font-size: 10px;
-  opacity: .6;
-  margin-top: 5px;
-  text-align: right;
-}
-
-/* SUGGESTIONS */
-
-.quick-questions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  padding: 0 14px 12px;
-  background: #fafbfc;
-  flex-shrink: 0;
-}
-
-.quick-question {
-  border: 1px solid #dce1e4;
-  background: white;
-  color: var(--navy);
-  padding: 7px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.quick-question:hover {
-  border-color: var(--gold);
-  background: #fcf8ef;
-}
-
-/* INDICATEUR DE SAISIE */
-
-.typing {
-  display: none;
-  padding: 5px 14px 12px;
-  background: #fafbfc;
-  font-size: 11px;
-  color: var(--muted);
-  flex-shrink: 0;
-}
-
-.typing.active {
-  display: block;
-}
-
-.typing span {
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 3px;
-  background: var(--gold);
-  border-radius: 50%;
-  animation: typing 1s infinite;
-}
-
-.typing span:nth-child(2) {
-  animation-delay: .2s;
-}
-
-.typing span:nth-child(3) {
-  animation-delay: .4s;
-}
-
-@keyframes typing {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-4px); }
-}
-
-/* ZONE DE SAISIE */
-
-.chat-input-area {
-  padding: 12px;
-  border-top: 1px solid var(--border);
-  background: white;
-  flex-shrink: 0;
-}
-
-.input-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.input-row textarea {
-  flex: 1;
-  resize: none;
-  min-height: 43px;
-  max-height: 100px;
-  border: 1px solid #dfe3e5;
-  border-radius: 8px;
-  padding: 12px;
-  font-family: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
-.input-row textarea:focus {
-  border-color: var(--gold);
-}
-
-.send-button {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border: none;
-  border-radius: 8px;
-  background: var(--navy);
-  color: white;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-.send-button:hover {
-  background: var(--navy-light);
-}
-
-.send-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.chat-footer {
-  text-align: center;
-  color: #98a2a9;
-  font-size: 9px;
-  margin-top: 9px;
-}
+.composer-bottom strong{color:#a47c43}
+.composer-bottom .shortcut{font-size:9px}
 
 /* RESPONSIVE */
-
-@media(max-width: 500px) {
-  .chat-window {
-    width: 100%;
-    height: 100%;
-    height: 100dvh;
-    max-height: 100%;
-    right: 0;
-    bottom: 0;
-    border-radius: 0;
-  }
-
-  .chat-launcher {
-    bottom: 18px;
-    right: 18px;
-  }
-
-  .chat-window.active {
-    z-index: 2000;
-  }
-
-  .page {
-    padding: 20px;
-  }
+@media(max-width:600px){
+ .header{height:65px;padding:0 15px}
+ .logo{width:39px;height:39px}
+ .brand-name{font-size:13px}
+ .brand-sub{font-size:9px}
+ .online{font-size:9px;padding:8px 9px}
+ .header-btn{width:35px;height:35px}
+ .chat-inner{padding:17px 15px 25px}
+ .welcome{padding:45px 5px 20px}
+ .welcome-logo{width:69px;height:69px}
+ .welcome p{font-size:12px}
+ .suggestions{gap:8px}
+ .suggestion{padding:11px 9px;gap:8px;border-radius:13px}
+ .suggestion-icon{width:32px;height:32px}
+ .suggestion strong{font-size:10px}
+ .suggestion small{font-size:9px}
+ .suggestions-title{margin-top:30px}
+ .message{gap:9px;margin:21px 0}
+ .msg-avatar{width:30px;height:30px}
+ .msg-content{max-width:91%}
+ .message.user .msg-content{max-width:90%}
+ .bubble{padding:13px 14px;font-size:12px;line-height:1.8}
+ .bubble .answer-title{font-size:13px}
+ .composer-wrap{padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+ .input-box{padding:9px 9px 9px 14px;border-radius:18px}
+ #userInput{font-size:13px}
+ .send-btn{width:40px;height:40px;border-radius:13px}
+ .composer-bottom{font-size:9px}
 }
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+@media(max-width:360px){
+ .suggestion{display:block}
+ .suggestion-icon{margin-bottom:7px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<!-- PAGE DE PRÉSENTATION -->
+<header class="header">
+ <div class="brand">
+  <div class="logo"><i class="fa-solid fa-brain"></i></div>
+  <div>
+   <div class="brand-name">Copperbelt <span>Leadvision AI</span></div>
+   <div class="brand-sub">Intelligence & Strategic Thinking</div>
+  </div>
+ </div>
 
-<main class="page">
-  <div class="page-content">
+ <div class="header-right">
+  <div class="online"><span class="online-dot"></span> Assistant actif</div>
+  <button class="header-btn" onclick="resetChat()" title="Nouvelle conversation">
+   <i class="fa-solid fa-plus"></i>
+  </button>
+ </div>
+</header>
 
-    <div class="logo-circle">
-      <i class="fa-solid fa-brain"></i>
-    </div>
+<section class="chat-area" id="chatArea">
+ <div class="chat-inner" id="messages">
 
-    <h1>Copperbelt Leadvision AI</h1>
+  <div class="welcome" id="welcome">
+   <div class="welcome-logo"><i class="fa-solid fa-brain"></i></div>
 
-    <p>
-      Votre assistant intelligent, disponible pour vous orienter,
-      répondre à vos premières questions et vous accompagner
-      dans la découverte de nos services.
-    </p>
+   <h1>Bonjour, bienvenue chez<br><span>Copperbelt Leadvision.</span></h1>
 
-    <button class="open-main-chat" onclick="openChat()">
-      <i class="fa-regular fa-comments"></i>
-      Discuter avec notre assistant
+   <p>
+    Je suis votre assistant stratégique. Explorez des idées,
+    analysez des défis et approfondissez vos connaissances
+    en leadership, management et gouvernance.
+   </p>
+
+   <div class="suggestions-title">Commencer une conversation</div>
+
+   <div class="suggestions">
+    <button class="suggestion" onclick="sendQuickQuestion('Comment devenir un leader efficace ?')">
+     <span class="suggestion-icon"><i class="fa-solid fa-chess-king"></i></span>
+     <span><strong>Leadership</strong><small>Développer son influence et sa vision</small></span>
     </button>
 
-  </div>
-</main>
+    <button class="suggestion" onclick="sendQuickQuestion('Comment améliorer la performance d’une entreprise ?')">
+     <span class="suggestion-icon"><i class="fa-solid fa-chart-line"></i></span>
+     <span><strong>Management</strong><small>Améliorer les résultats et les équipes</small></span>
+    </button>
 
-<!-- BOUTON FLOTTANT -->
+    <button class="suggestion" onclick="sendQuickQuestion('Quels sont les défis de la gouvernance minière ?')">
+     <span class="suggestion-icon"><i class="fa-solid fa-mountain"></i></span>
+     <span><strong>Gouvernance minière</strong><small>Comprendre les enjeux du secteur</small></span>
+    </button>
 
-
-<!-- FENÊTRE DE DISCUSSION -->
-
-<section class="chat-window" id="chatWindow">
-
-  <header class="chat-header">
-
-    <div class="assistant-profile">
-
-      <div class="assistant-avatar">
-        <i class="fa-solid fa-brain"></i>
-      </div>
-
-      <div>
-        <div class="assistant-name">
-          Copperbelt Leadvision AI
-        </div>
-
-        <div class="assistant-status">
-          <i class="fa-solid fa-circle"></i>
-          Assistant intelligent
-        </div>
-      </div>
-
-    </div>
-
-    <div class="header-actions">
-
-      <button
-        onclick="resetChat()"
-        title="Nouvelle conversation"
-        aria-label="Nouvelle conversation">
-        <i class="fa-solid fa-rotate-right"></i>
-      </button>
-
-      <button
-        onclick="closeChat()"
-        title="Fermer"
-        aria-label="Fermer">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-    </div>
-
-  </header>
-
-  <div class="chat-messages" id="chatMessages">
-
-    <div class="message assistant">
-
-      <div class="message-avatar">
-        <i class="fa-solid fa-brain"></i>
-      </div>
-
-      <div class="message-content">
-
-        Bonjour et bienvenue chez <strong>Copperbelt Leadvision</strong> !
-
-        Je suis votre assistant virtuel. Je peux vous renseigner
-        sur nos domaines d'expertise, nos services et les possibilités
-        d'accompagnement.
-
-        <br><br>
-
-        Comment puis-je vous aider aujourd'hui ?
-
-        <span class="message-time">Maintenant</span>
-
-      </div>
-
-    </div>
-
+    <button class="suggestion" onclick="sendQuickQuestion('Comment construire un partenariat stratégique ?')">
+     <span class="suggestion-icon"><i class="fa-solid fa-handshake"></i></span>
+     <span><strong>Partenariats</strong><small>Construire des collaborations solides</small></span>
+    </button>
+   </div>
   </div>
 
-  <!-- QUESTIONS RAPIDES -->
-
-  <div class="quick-questions" id="quickQuestions">
-
-    <button class="quick-question"
-      onclick="sendQuickQuestion('Quels sont vos services ?')">
-      Nos services
-    </button>
-
-    <button class="quick-question"
-      onclick="sendQuickQuestion('Je cherche un accompagnement professionnel.')">
-      Accompagnement
-    </button>
-
-    <button class="quick-question"
-      onclick="sendQuickQuestion('Je souhaite investir.')">
-      Investissement
-    </button>
-
-    <button class="quick-question"
-      onclick="sendQuickQuestion('Je souhaite parler à un responsable.')">
-      Responsable
-    </button>
-
-  </div>
-
-  <!-- INDICATEUR DE SAISIE -->
-
-  <div class="typing" id="typingIndicator">
-    L'assistant réfléchit
-    <span></span><span></span><span></span>
-  </div>
-
-  <!-- ZONE DE SAISIE -->
-
-  <footer class="chat-input-area">
-
-    <div class="input-row">
-
-      <textarea
-        id="userMessage"
-        placeholder="Écrivez votre message..."
-        rows="1"
-        maxlength="4000"
-        aria-label="Votre message"></textarea>
-
-      <button
-        class="send-button"
-        id="sendButton"
-        onclick="sendMessage()"
-        aria-label="Envoyer le message">
-
-        <i class="fa-solid fa-paper-plane"></i>
-
-      </button>
-
-    </div>
-
-    <div class="chat-footer">
-      Assistant intelligent · Les situations critiques
-      nécessitent une aide humaine.
-    </div>
-
-  </footer>
-
+ </div>
 </section>
 
-<!-- =====================================================
-     SCRIPT COPPERBELT LEADVISION AI
-===================================================== -->
+<footer class="composer-wrap">
+ <div class="composer">
+  <div class="input-box">
+   <textarea id="userInput" rows="1" placeholder="Posez votre question à Copperbelt Leadvision..."></textarea>
+   <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Envoyer">
+    <i class="fa-solid fa-arrow-up"></i>
+   </button>
+  </div>
+
+  <div class="composer-bottom">
+   <span><strong>Copperbelt Leadvision</strong> · Assistant local</span>
+   <span class="shortcut">Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne</span>
+  </div>
+ </div>
+</footer>
+
+</div>
 
 <script>
+/*
+  IMPORTANT :
+  Cette interface utilise le moteur local déjà intégré.
+  Pour conserver ses connaissances, garde le tableau KNOWLEDGE
+  et les fonctions generateReply(), remember(), detectIntent()
+  de ton ancien assistant.
+*/
 
-/* =========================================================
-   1. CONFIGURATION DU BACKEND RENDER
-========================================================= */
+/* ==================================================
+   MOTEUR LOCAL DE CONNAISSANCES
+   Remplace cette zone par le moteur local précédent.
+================================================== */
 
-// NE PAS mettre la clé OpenAI ici.
-// Elle reste exclusivement dans Render Environment.
+/* Détection de thèmes et réponses de secours.
+   Le moteur KNOWLEDGE de la version précédente peut
+   être conservé en remplaçant generateReply ci-dessous. */
 
-const AI_BACKEND_URL = "/api/assistant/chat";
-/* =========================================================
-   2. ÉLÉMENTS HTML
-========================================================= */
+const LOCAL_ANSWERS = [
+ {
+  id:"leadership",
+  keys:["leadership","leader","dirigeant","diriger"],
+  title:"Leadership",
+  text:"Le leadership consiste à mobiliser des personnes autour d'une vision commune. Il repose sur l'intégrité, la communication, l'écoute, la capacité de décision et l'exemplarité."
+ },
+ {
+  id:"management",
+  keys:["management","manager","gestion","entreprise","performance"],
+  title:"Management",
+  text:"Le management consiste à organiser les ressources, les équipes et les processus afin d'atteindre des objectifs. Il nécessite une planification claire, une répartition des responsabilités et une évaluation régulière des résultats."
+ },
+ {
+  id:"mining",
+  keys:["mine","minier","miniere","mines","cuivre","cobalt","minerai"],
+  title:"Gouvernance minière",
+  text:"La gouvernance minière concerne la transparence, la responsabilité, la protection de l'environnement, les retombées économiques et les relations avec les communautés."
+ },
+ {
+  id:"strategy",
+  keys:["strategie","strategique","planification","developpement"],
+  title:"Stratégie",
+  text:"Une stratégie efficace repose sur un diagnostic, des objectifs mesurables, des priorités, des ressources adaptées et un suivi des résultats."
+ },
+ {
+  id:"partnership",
+  keys:["partenariat","partenaire","collaboration","cooperation"],
+  title:"Partenariats",
+  text:"Un partenariat stratégique nécessite des objectifs communs, une vérification des partenaires, des responsabilités précises et des engagements clairement formalisés."
+ },
+ {
+  id:"conflict",
+  keys:["conflit","crise","mediation","paix","dialogue"],
+  title:"Gestion des conflits",
+  text:"La gestion des conflits demande d'écouter les parties, d'identifier les causes profondes, de faciliter le dialogue et de construire des engagements concrets."
+ },
+ {
+  id:"investment",
+  keys:["investissement","investir","investisseur","financement"],
+  title:"Investissement",
+  text:"Un investissement doit être évalué selon sa faisabilité, son marché, ses coûts, ses risques, ses ressources et sa rentabilité attendue."
+ }
+];
 
-const chatWindow = document.getElementById("chatWindow");
-const chatMessages = document.getElementById("chatMessages");
-const userMessage = document.getElementById("userMessage");
-const typingIndicator = document.getElementById("typingIndicator");
-const sendButton = document.getElementById("sendButton");
-const quickQuestions = document.getElementById("quickQuestions");
-
-let isWaiting = false;
-let conversationHistory = [];
-
-/* =========================================================
-   3. OUVRIR ET FERMER LE CHAT
-========================================================= */
-
-function openChat() {
-
-    chatWindow.classList.add("active");
-
-    setTimeout(() => {
-        userMessage.focus();
-    }, 150);
-
+function cleanText(t){
+ return String(t).toLowerCase()
+ .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+ .replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
 }
 
-function closeChat() {
+function generateReply(question){
+ const q=cleanText(question);
 
-    chatWindow.classList.remove("active");
+ if(/\b(bonjour|bonsoir|salut|hello)\b/.test(q)){
+  return {html:"Bonjour et bienvenue chez Copperbelt Leadvision AI. Quel sujet stratégique souhaitez-vous explorer aujourd'hui ?",topic:null};
+ }
 
+ if(/\b(merci|super merci)\b/.test(q)){
+  return {html:"Avec plaisir ! Je suis disponible pour poursuivre notre réflexion.",topic:lastTopic};
+ }
+
+ if(/\b(contact|whatsapp|telephone|numero)\b/.test(q)){
+  return {html:'Vous pouvez contacter Copperbelt Leadvision sur WhatsApp au <strong>+243 977 256 676</strong>. <a href="https://wa.me/243977256676" target="_blank" rel="noopener">Contacter sur WhatsApp</a>',topic:"contact"};
+ }
+
+ const follow=/\b(explique davantage|developpe|continue|plus de details|et les avantages|donne un exemple)\b/.test(q);
+
+ if(follow && lastTopic){
+  const previous=LOCAL_ANSWERS.find(x=>x.id===lastTopic);
+  if(previous){
+   return {
+    html:`<span class="answer-title">${previous.title} — approfondissement</span>${previous.text}<br><br><strong>Conseil :</strong> transformez ces principes en objectifs concrets, en actions mesurables et en mécanismes de suivi.`,
+    topic:previous.id
+   };
+  }
+ }
+
+ let best=null,score=0;
+
+ LOCAL_ANSWERS.forEach(item=>{
+  let current=0;
+  item.keys.forEach(key=>{
+   if(q.includes(cleanText(key)))current+=3;
+  });
+  if(q.includes(cleanText(item.title)))current+=4;
+  if(current>score){score=current;best=item;}
+ });
+
+ if(!best || score<3){
+  return {
+   html:"Je ne dispose pas encore d'informations suffisantes pour répondre précisément. Essayez une question portant sur le leadership, le management, la stratégie, la gouvernance minière, les partenariats, les conflits ou l'investissement.",
+   topic:null
+  };
+ }
+
+ return {html:`<span class="answer-title">${best.title}</span>${best.text}<br><br><strong>Perspective stratégique :</strong> la qualité des résultats dépend de la cohérence entre la vision, les décisions et l'exécution.`,topic:best.id};
 }
 
-function toggleChat() {
+/* ==================================================
+   INTERFACE CONVERSATIONNELLE
+================================================== */
 
-    chatWindow.classList.toggle("active");
+const messages=document.getElementById("messages");
+const chatArea=document.getElementById("chatArea");
+const input=document.getElementById("userInput");
+const sendBtn=document.getElementById("sendBtn");
 
-    if (chatWindow.classList.contains("active")) {
+let conversation=[];
+let lastTopic=null;
+let busy=false;
 
-        setTimeout(() => {
-            userMessage.focus();
-        }, 150);
+function addMessage(text,type,isHTML=false){
+ const welcome=document.getElementById("welcome");
+ if(welcome)welcome.remove();
 
-    }
+ const row=document.createElement("div");
+ row.className="message "+type;
 
+ const avatar=document.createElement("div");
+ avatar.className="msg-avatar";
+ avatar.innerHTML=type==="user"
+ ?'<i class="fa-solid fa-user"></i>'
+ :'<i class="fa-solid fa-brain"></i>';
+
+ const content=document.createElement("div");
+ content.className="msg-content";
+
+ const author=document.createElement("div");
+ author.className="msg-author";
+ author.textContent=type==="user"?"Vous":"Copperbelt Leadvision AI";
+
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.innerHTML=isHTML?text:escapeHTML(text).replace(/\n/g,"<br>");
+
+ content.appendChild(author);
+ content.appendChild(bubble);
+
+ if(type==="assistant"){
+  const actions=document.createElement("div");
+  actions.className="message-actions";
+
+  const copy=document.createElement("button");
+  copy.innerHTML='<i class="fa-regular fa-copy"></i> Copier';
+  copy.onclick=()=>{
+   navigator.clipboard?.writeText(bubble.innerText).then(()=>{
+    copy.innerHTML='<i class="fa-solid fa-check"></i> Copié';
+   }).catch(()=>{copy.textContent="Copie indisponible"});
+  };
+
+  actions.appendChild(copy);
+  content.appendChild(actions);
+ }
+
+ row.appendChild(avatar);
+ row.appendChild(content);
+ messages.appendChild(row);
+
+ scrollToBottom();
 }
 
-/* =========================================================
-   4. HORLOGE
-========================================================= */
-
-function getTime() {
-
-    return new Date().toLocaleTimeString("fr-FR", {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
-
+function escapeHTML(t){
+ return String(t).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
 }
 
-/* =========================================================
-   5. AFFICHAGE DES MESSAGES
-========================================================= */
-
-function addMessage(content, sender = "assistant", isError = false) {
-
-    const message = document.createElement("div");
-
-    message.className = `message ${sender}`;
-
-    if (isError) {
-        message.classList.add("error");
-    }
-
-    const avatar = document.createElement("div");
-
-    avatar.className = "message-avatar";
-
-    const avatarIcon = document.createElement("i");
-
-    avatarIcon.className = sender === "user"
-        ? "fa-solid fa-user"
-        : "fa-solid fa-brain";
-
-    avatar.appendChild(avatarIcon);
-
-    const messageContent = document.createElement("div");
-
-    messageContent.className = "message-content";
-
-    // textContent protège contre l'injection de HTML.
-    const text = document.createElement("div");
-
-    text.textContent = content;
-
-    messageContent.appendChild(text);
-
-    const time = document.createElement("span");
-
-    time.className = "message-time";
-    time.textContent = getTime();
-
-    messageContent.appendChild(time);
-
-    message.appendChild(avatar);
-    message.appendChild(messageContent);
-
-    chatMessages.appendChild(message);
-
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-
+function showTyping(){
+ const row=document.createElement("div");
+ row.className="message";
+ row.id="typing";
+ row.innerHTML=`
+  <div class="msg-avatar"><i class="fa-solid fa-brain"></i></div>
+  <div class="msg-content">
+   <div class="msg-author">Copperbelt Leadvision AI</div>
+   <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>
+  </div>`;
+ messages.appendChild(row);
+ scrollToBottom();
 }
 
-/* =========================================================
-   6. INDICATEUR DE SAISIE
-========================================================= */
-
-function showTyping() {
-
-    typingIndicator.classList.add("active");
-
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-
+function scrollToBottom(){
+ requestAnimationFrame(()=>{
+  chatArea.scrollTo({top:chatArea.scrollHeight,behavior:"smooth"});
+ });
 }
 
-function hideTyping() {
+function sendMessage(){
+ const question=input.value.trim();
+ if(!question || busy)return;
 
-    typingIndicator.classList.remove("active");
+ input.value="";
+ input.style.height="auto";
 
+ addMessage(question,"user");
+ conversation.push({role:"user",text:question});
+
+ busy=true;
+ sendBtn.disabled=true;
+ showTyping();
+
+ setTimeout(()=>{
+  try{
+   const result=generateReply(question);
+   document.getElementById("typing")?.remove();
+
+   addMessage(result.html,"assistant",true);
+   conversation.push({role:"assistant",text:result.html});
+
+   if(result.topic)lastTopic=result.topic;
+
+  }catch(e){
+   document.getElementById("typing")?.remove();
+   addMessage("Une erreur est survenue. Veuillez reformuler votre question.","assistant");
+  }
+
+  busy=false;
+  sendBtn.disabled=false;
+  input.focus();
+ },Math.min(1100,350+question.length*4));
 }
 
-/* =========================================================
-   7. CONNEXION AU BACKEND
-========================================================= */
-
-async function askOpenAI(message) {
-
-    if (!AI_BACKEND_URL) {
-
-        throw new Error(
-            "L'adresse du backend n'est pas configurée."
-        );
-
-    }
-
-    let response;
-
-    try {
-
-        // Limite d'attente pour éviter un chargement infini.
-        const controller = new AbortController();
-
-        const timeout = setTimeout(() => {
-            controller.abort();
-        }, 70000);
-
-        try {
-
-            response = await fetch(AI_BACKEND_URL, {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-
-                    message: message,
-
-                    history: conversationHistory
-
-                }),
-
-                signal: controller.signal
-
-            });
-
-        } finally {
-
-            clearTimeout(timeout);
-
-        }
-
-    } catch (error) {
-
-        console.error("ERREUR DE CONNEXION :", error);
-
-        if (error.name === "AbortError") {
-
-            throw new Error(
-                "Le serveur met trop de temps à répondre. Réessayez."
-            );
-
-        }
-
-        throw new Error(
-            "Impossible de joindre le backend Render. Vérifiez la connexion, le serveur et les autorisations CORS."
-        );
-
-    }
-
-    /* Lecture de la réponse */
-
-    const raw = await response.text();
-
-    let data;
-
-    try {
-
-        data = JSON.parse(raw);
-
-    } catch (error) {
-
-        console.error("Réponse non JSON :", raw);
-
-        throw new Error(
-            "Réponse invalide du serveur (HTTP " +
-            response.status + ")."
-        );
-
-    }
-
-    /* Vérification du statut HTTP */
-
-    if (!response.ok) {
-
-        throw new Error(
-
-            data.error ||
-            "Erreur HTTP " + response.status
-
-        );
-
-    }
-
-    if (!data.success || !data.reply) {
-
-        throw new Error(
-
-            data.error ||
-            "Le serveur n'a retourné aucune réponse."
-
-        );
-
-    }
-
-    return data.reply;
-
+function sendQuickQuestion(question){
+ input.value=question;
+ sendMessage();
 }
 
-/* =========================================================
-   8. ENVOYER UN MESSAGE
-========================================================= */
-
-async function sendMessage() {
-
-    const message = userMessage.value.trim();
-
-    if (!message || isWaiting) {
-        return;
-    }
-
-    isWaiting = true;
-
-    sendButton.disabled = true;
-
-    addMessage(message, "user");
-
-    userMessage.value = "";
-
-    userMessage.style.height = "43px";
-
-    if (quickQuestions) {
-        quickQuestions.style.display = "none";
-    }
-
-    showTyping();
-
-    try {
-
-        const answer = await askOpenAI(message);
-
-        // Historique conservé seulement après une réponse réussie.
-        conversationHistory.push(
-
-            {
-                role: "user",
-                content: message
-            },
-
-            {
-                role: "assistant",
-                content: answer
-            }
-
-        );
-
-        conversationHistory =
-            conversationHistory.slice(-16);
-
-        hideTyping();
-
-        addMessage(answer, "assistant");
-
-    } catch (error) {
-
-        console.error(
-            "ERREUR COPPERBELT LEADVISION AI :",
-            error
-        );
-
-        hideTyping();
-
-        addMessage(
-            "Je rencontre actuellement un problème technique.\n\nDétail : " +
-            error.message +
-            "\n\nVous pouvez réessayer ou contacter Copperbelt Leadvision sur WhatsApp : https://wa.me/243977256676",
-            "assistant",
-            true
-        );
-
-    } finally {
-
-        isWaiting = false;
-
-        sendButton.disabled = false;
-
-        userMessage.focus();
-
-    }
-
+function resetChat(){
+ conversation=[];
+ lastTopic=null;
+ messages.innerHTML=`
+ <div class="welcome" id="welcome">
+  <div class="welcome-logo"><i class="fa-solid fa-brain"></i></div>
+  <h1>Bonjour, bienvenue chez<br><span>Copperbelt Leadvision.</span></h1>
+  <p>Je suis votre assistant stratégique. Explorez des idées, analysez des défis et approfondissez vos connaissances en leadership, management et gouvernance.</p>
+  <div class="suggestions-title">Commencer une conversation</div>
+  <div class="suggestions">
+   <button class="suggestion" onclick="sendQuickQuestion('Comment devenir un leader efficace ?')"><span class="suggestion-icon"><i class="fa-solid fa-chess-king"></i></span><span><strong>Leadership</strong><small>Développer sa vision</small></span></button>
+   <button class="suggestion" onclick="sendQuickQuestion('Comment améliorer la performance d’une entreprise ?')"><span class="suggestion-icon"><i class="fa-solid fa-chart-line"></i></span><span><strong>Management</strong><small>Améliorer les résultats</small></span></button>
+   <button class="suggestion" onclick="sendQuickQuestion('Quels sont les défis de la gouvernance minière ?')"><span class="suggestion-icon"><i class="fa-solid fa-mountain"></i></span><span><strong>Gouvernance minière</strong><small>Comprendre les enjeux</small></span></button>
+   <button class="suggestion" onclick="sendQuickQuestion('Comment construire un partenariat stratégique ?')"><span class="suggestion-icon"><i class="fa-solid fa-handshake"></i></span><span><strong>Partenariats</strong><small>Construire des collaborations</small></span></button>
+  </div>
+ </div>`;
 }
 
-/* =========================================================
-   9. QUESTIONS RAPIDES
-========================================================= */
-
-function sendQuickQuestion(question) {
-
-    if (isWaiting) {
-        return;
-    }
-
-    userMessage.value = question;
-
-    sendMessage();
-
-}
-
-/* =========================================================
-   10. NOUVELLE CONVERSATION
-========================================================= */
-
-function resetChat() {
-
-    if (isWaiting) {
-        return;
-    }
-
-    conversationHistory = [];
-
-    chatMessages.innerHTML = "";
-
-    addMessage(
-
-        "Bonjour et bienvenue chez Copperbelt Leadvision ! " +
-        "Comment puis-je vous accompagner aujourd'hui ?",
-
-        "assistant"
-
-    );
-
-    if (quickQuestions) {
-        quickQuestions.style.display = "flex";
-    }
-
-    userMessage.focus();
-
-}
-
-/* =========================================================
-   11. AJUSTEMENT DU CHAMP DE SAISIE
-========================================================= */
-
-userMessage.addEventListener("input", function () {
-
-    this.style.height = "43px";
-
-    this.style.height =
-        Math.min(this.scrollHeight, 100) + "px";
-
+input.addEventListener("input",()=>{
+ input.style.height="auto";
+ input.style.height=Math.min(input.scrollHeight,125)+"px";
 });
 
-/* =========================================================
-   12. RACCOURCIS CLAVIER
-========================================================= */
-
-userMessage.addEventListener("keydown", function (event) {
-
-    if (event.key === "Enter" && !event.shiftKey) {
-
-        event.preventDefault();
-
-        sendMessage();
-
-    }
-
-    if (event.key === "Escape") {
-
-        closeChat();
-
-    }
-
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter" && !e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
 });
-
-/* =========================================================
-   13. INITIALISATION
-========================================================= */
-
-console.log("--------------------------------------");
-console.log("COPPERBELT LEADVISION AI");
-console.log("Interface initialisée.");
-console.log("Backend :", AI_BACKEND_URL);
-console.log("Clé API : protégée sur Render.");
-console.log("--------------------------------------");
-
 </script>
-
 </body>
 </html>
